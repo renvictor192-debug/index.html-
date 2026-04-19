@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VIP</title>
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:'Segoe UI', sans-serif;
+}
+
+body{
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  background:
+    linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.8)),
+    url('https://i.ibb.co/NnpkqM6N/trashed-1779228626-15f8e097-1257-45dd-9992-57723c304c8c.jpg')
+    no-repeat center/cover;
+}
+
+/* GLASS CARD */
+.card{
+  background:rgba(15,15,15,0.9);
+  backdrop-filter: blur(10px);
+  padding:25px;
+  border-radius:20px;
+  width:90%;
+  max-width:370px;
+  text-align:center;
+  color:#fff;
+  box-shadow:0 0 30px rgba(255,0,128,0.5);
+  animation:fade 0.6s ease;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+
+h2{
+  color:#ff2c92;
+  margin-bottom:10px;
+}
+
+/* PIX */
+.pix{
+  background:#1c1c1c;
+  padding:12px;
+  border-radius:10px;
+  margin:12px 0;
+  font-size:13px;
+  word-break:break-all;
+  border:1px solid rgba(255,255,255,0.1);
+}
+
+/* BOTÕES */
+.btn{
+  width:100%;
+  padding:13px;
+  margin-top:10px;
+  border:none;
+  border-radius:30px;
+  font-weight:bold;
+  background:linear-gradient(90deg,#ff0080,#ff4da6);
+  color:#fff;
+  cursor:pointer;
+  transition:0.3s;
+  box-shadow:0 0 10px rgba(255,0,128,0.5);
+}
+
+.btn:hover{
+  transform:scale(1.05);
+}
+
+/* BANCOS */
+.bancos{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:12px;
+}
+
+/* PROVA SOCIAL */
+.prova{
+  margin-top:12px;
+  font-size:13px;
+  color:#ccc;
+  opacity:0;
+  animation:fadeText 0.5s forwards;
+}
+
+@keyframes fadeText{
+  to{opacity:1;}
+}
+
+/* +18 */
+#age{
+  position:fixed;
+  width:100%;
+  height:100%;
+  background:#000;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  z-index:10;
+}
+</style>
+</head>
+
+<body>
+
+<!-- +18 -->
+<div id="age">
+  <div class="card">
+    <h2>🔞 Conteúdo +18</h2>
+    <p>Confirme que você tem mais de 18 anos.</p>
+
+    <button class="btn" onclick="entrar()">Sim, tenho</button>
+    <button class="btn" onclick="sair()">Não tenho</button>
+  </div>
+</div>
+
+<!-- VIP -->
+<div class="card" id="vip" style="display:none;">
+
+  <h2>💎 Acesso VIP - R$25</h2>
+
+  <p>Oi amor 😈<br>Você chegou até aqui com um propósito...</p>
+
+  <br>
+
+  🔥 Conteúdo exclusivo<br>
+  💖 Fotos privadas<br>
+  ⚡ Atualizações frequentes
+
+  <br><br>
+
+  <div class="pix" id="pix">
+    0c0f162a-5909-4b10-8c40-b343a0103a82
+  </div>
+
+  <button class="btn" onclick="copiar()">✨ Copiar PIX</button>
+
+  <p style="margin-top:10px;">Escolha seu banco:</p>
+
+  <div class="bancos">
+    <button class="btn" onclick="abrir('https://www.mercadopago.com.br')">💛 Mercado Pago</button>
+    <button class="btn" onclick="abrir('https://www.itau.com.br')">🟠 Itaú</button>
+    <button class="btn" onclick="abrir('https://nubank.com.br')">💜 Nubank</button>
+    <button class="btn" onclick="abrir('https://picpay.com')">💚 PicPay</button>
+    <button class="btn" onclick="abrir('https://inter.co')">🟡 Inter</button>
+    <button class="btn" onclick="abrir('https://www.santander.com.br')">🔴 Santander</button>
+    <button class="btn" onclick="abrir('https://www.paypal.com')">🔵 PayPal</button>
+  </div>
+
+  <div class="prova" id="prova">Carregando...</div>
+
+</div>
+
+<script>
+function entrar(){
+  document.getElementById("age").style.display="none";
+  document.getElementById("vip").style.display="block";
+}
+
+function sair(){
+  alert("Você precisa ser maior de 18.");
+}
+
+function copiar(){
+  let pix = document.getElementById("pix").innerText;
+  navigator.clipboard.writeText(pix);
+  alert("PIX copiado 💖");
+}
+
+function abrir(link){
+  window.open(link, "_blank");
+}
+
+/* NOMES SEM REPETIÇÃO */
+const nomes = [
+"Lucas","Pedro","Ana","Julia","Carlos","Marcos",
+"Beatriz","Rafael","Fernanda","Bruno","Camila",
+"Gustavo","Larissa"
+];
+
+const frases = [
+"acabou de comprar 😈",
+"entrou agora 🔥",
+"garantiu acesso 💖",
+"comprou VIP ⚡"
+];
+
+let i = 0;
+
+function prova(){
+  document.getElementById("prova").innerText =
+    nomes[i] + " " + frases[Math.floor(Math.random()*frases.length)];
+
+  i++;
+  if(i >= nomes.length) i = 0;
+
+  setTimeout(prova, 3500);
+}
+
+prova();
+</script>
+
+</body>
+</html>
